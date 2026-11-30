@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Lithium-ion battery - Test Parameter Record</title>
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+        background-color: #e9f6ea;
+        background-image: url('assets/scan-bg.svg');
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: cover;
+        background-attachment: scroll;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", "Segoe UI", sans-serif;
+        padding: calc(14px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom)) 12px;
+        color: #14261a;
+        -webkit-font-smoothing: antialiased;
+    }
+    .sheet { max-width: 720px; margin: 0 auto; padding: 0 2px; }
+    .doc-brand {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 8px; padding-bottom: 8px;
+        border-bottom: 2px solid rgba(46, 125, 50, 0.55); margin-bottom: 10px;
+    }
+    .doc-brand .brand-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .doc-brand .doc-logo { height: 34px; width: auto; flex: 0 0 auto; display: block; }
+    .doc-brand .name { font-size: 0.92rem; font-weight: 700; color: #1b5e20; letter-spacing: 0.3px; line-height: 1.3; }
+    @media (max-width: 360px) {
+        .doc-brand .doc-logo { height: 28px; }
+        .doc-brand .name { font-size: 0.84rem; }
+    }
+    table.spec { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.84rem; background: transparent; }
+    table.spec td, table.spec th {
+        border: 1px solid rgba(60, 90, 65, 0.45); padding: 7px 8px; vertical-align: top;
+        text-align: left; font-weight: 400; word-break: break-word; line-height: 1.45;
+    }
+    tr.doc-head td { background: transparent; font-weight: 700; font-size: 0.86rem; color: #14361a; }
+    tr.doc-head .model { font-weight: 500; color: #2c4a31; font-size: 0.78rem; margin-top: 2px; }
+    tr.sec-row td { background: transparent; font-weight: 700; font-size: 0.88rem; color: #10300f; }
+    .sec-no { display: inline-block; min-width: 1.6em; margin-right: 0.35em; font-weight: 700; }
+    th.spec-label { width: 42%; font-weight: 500; color: #1d2b20; background: transparent; }
+    th.spec-label .item-no { display: inline-block; min-width: 2.4em; margin-right: 0.2em; font-weight: 700; color: #1b5e20; }
+    td.spec-value { color: #16241a; font-weight: 600; }
+    td.spec-value .val-text { white-space: pre-wrap; }
+    .spec-img {
+        max-width: 100%; max-height: 300px; object-fit: contain; border-radius: 4px;
+        border: 1px solid rgba(60, 90, 65, 0.35); background: #fff; cursor: zoom-in; display: block;
+    }
+    .img-tip { font-size: 0.7rem; color: #55705b; margin-top: 4px; font-weight: 400; }
+    .file-cell { display: flex; flex-direction: column; gap: 5px; }
+    .file-desc { font-size: 0.8rem; color: #2f4a35; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+    .file-link {
+        display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px;
+        border: 1px solid rgba(46, 125, 50, 0.35); border-radius: 6px;
+        background: rgba(46, 125, 50, 0.06); text-decoration: none; color: #1b5e20; max-width: 100%;
+    }
+    .file-link:active { background: rgba(46, 125, 50, 0.14); }
+    .file-thumb {
+        flex: 0 0 auto; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 5px; background: #ffffff; border: 1px solid rgba(46, 125, 50, 0.25); color: #2e7d32;
+    }
+    .file-name { font-size: 0.82rem; font-weight: 600; word-break: normal; overflow-wrap: anywhere; line-height: 1.3; }
+    .doc-foot { margin-top: 12px; font-size: 0.7rem; color: #3f5a45; text-align: center; line-height: 1.6; }
+    .doc-foot a { color: #1b5e20; }
+    .doc-foot .mt-1 { margin-top: 4px; }
+    #imgLightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+    #imgLightbox img { max-width: 100%; max-height: 90vh; border-radius: 8px; }
+    .lang-wrap { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+    .lang-wrap .lang-globe { color: #1b5e20; opacity: 0.75; display: inline-flex; }
+    .lang-select {
+        appearance: none; -webkit-appearance: none; font-size: 0.72rem; font-weight: 600; color: #1b5e20;
+        background-color: rgba(46, 125, 50, 0.08); border: 1px solid rgba(46, 125, 50, 0.35); border-radius: 4px;
+        padding: 2px 18px 2px 6px; line-height: 1.3; max-width: 110px;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath fill='%231b5e20' d='M0 0l4 5 4-5z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right 5px center; cursor: pointer;
+    }
+    .lang-select:focus { outline: none; box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.18); }
+    @media (max-width: 360px) { .lang-select { max-width: 86px; font-size: 0.68rem; } }
+    @media print { body { background: #fff; padding: 0; } .lang-wrap { display: none; } .img-tip { display: none; } }
+</style>
+</head>
+<body>
+<div class="sheet"><div id="app"></div></div>
+<div id="imgLightbox" onclick="this.style.display='none'"><img id="lightboxImg" src="" alt="Preview"></div>
+<script>
+var ICON_GLOBE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.4 3.8 3.4 14.2 0 18M12 3c-3.4 3.8-3.4 14.2 0 18"/></svg>';
+var ICON_ZOOM  = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l6 6M7.5 10.5h6M10.5 7.5v6"/></svg>';
+var ICON_FILE  = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>';
+
+var BASE = {
+ "title": "Lithium-ion battery",
+ "model": "HW 18650",
+ "client": "HW",
+ "productLabel": "Model",
+ "clientLabel": "Client",
+ "brand": "Huizhou Huiwang Electronic Technology Co., Ltd.",
+ "imgTip": "Tap the image to view full size",
+ "sections": [
+  {
+   "no": 1,
+   "title": "Label general information",
+   "rows": [
+    {
+     "label": "Manufacturer name",
+     "value": "Huizhou Huiwang Electronic Technology Co., Ltd."
+    },
+    {
+     "label": "Manufacturer trade name",
+     "value": "/"
+    },
+    {
+     "label": "Postal address",
+     "value": "Building A, 2nd Fl, No.2 Songlin Rd, Huihuan, Zhongkai, Huizhou, Guangdong"
+    },
+    {
+     "label": "Web address",
+     "value": "www.hwdztech.com"
+    },
+    {
+     "label": "Manufacturer contact / telephone / email",
+     "value": "Shuaijunsheng/13428991281/shuaijunsheng@163.com"
+    },
+    {
+     "label": "Product name",
+     "value": "Lithium-ion battery"
+    },
+    {
+     "label": "Battery category",
+     "value": "Digital battery"
+    },
+    {
+     "label": "Model",
+     "value": "HW 18650"
+    },
+    {
+     "label": "Product number",
+     "value": "2026.12.05"
+    },
+    {
+     "label": "Place of manufacture",
+     "value": "Building A, 2nd Fl, No.2 Songlin Rd, Huihuan, Zhongkai, Huizhou, Guangdong"
+    },
+    {
+     "label": "Date of manufacture",
+     "value": "2026.12.05"
+    },
+    {
+     "label": "Weight",
+     "value": "Approx. 87.19 g"
+    },
+    {
+     "label": "Rated capacity",
+     "value": "1500mAh"
+    },
+    {
+     "label": "Rated voltage",
+     "value": "7.4V"
+    },
+    {
+     "label": "Rated Wh",
+     "value": "11.1Wh"
+    },
+    {
+     "label": "Electrochemical composition",
+     "value": "Lithium Cobalt Oxide, Polyvinylidene Fluoride, Styrene-Butadiene Rubber, Nickel, Aluminium, Graphite, Carboxymethylcellulose, Copper, Lithium Hexafluorophosphate, Polyethylene, Nylon"
+    },
+    {
+     "label": "Hazardous substances (other than mercury, cadmium or lead)",
+     "value": "/"
+    },
+    {
+     "label": "Critical raw materials (conc. above 0.1%)",
+     "value": "/"
+    },
+    {
+     "label": "Usable extinguishing agent",
+     "value": "Insulated water-based fire extinguisher"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "title": "Label identification",
+   "rows": [
+    {
+     "type": "image",
+     "label": "Separate collection symbol",
+     "src": "assets/collect-symbol.png",
+     "alt": "Separate collection symbol"
+    },
+    {
+     "type": "image",
+     "label": "Certifications",
+     "src": "assets/ce-mark.png",
+     "alt": "Certifications"
+    },
+    {
+     "type": "image",
+     "label": "Battery label",
+     "src": "assets/label.png",
+     "alt": "Battery label"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "title": "Instructions and safety information",
+   "rows": [
+    {
+     "label": "Safety information (warnings)",
+     "value": "-Do not short circuit\n-Do not dispose in fire or expose to high temperature the fire\n-Risk of Fire and Burns. Do Not Open, Crush, or Incinerate.\nFollow Manufacturer’s Instructions."
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "title": "Attachment",
+   "rows": [
+    {
+     "type": "file",
+     "label": "EU Declaration of Conformity",
+     "desc": "Report No.: U00901260814105-2Z",
+     "href": "assets/U00901260814105-2Z.pdf",
+     "fileName": "U00901260814105-2Z EU battery directive - CN-EN.pdf"
+    },
+    {
+     "label": "Prevention and management of waste batteries",
+     "value": "1. Waste Treatment: Recycle or dispose of in accordance with government, state & local regulations.\n2. Attention for Waste Treatment: Deserted batteries couldn’t be treated as ordinary trash.\nThey couldn’t be thrown into fire or placed in high temperature. They couldn’t be dissected, pierced, crushed or treated similarly. Best way is recycling."
+    },
+    {
+     "type": "image",
+     "label": "Safety Data Sheet (SDS)",
+     "src": "assets/sds.png",
+     "alt": "Safety Data Sheet (SDS)"
+    }
+   ]
+  }
+ ],
+ "footSummaryLabel": "Test Summary",
+ "footSummary": "Digital battery 1500mAh (7.4V, 11.1Wh). Manufacturer, technical specifications, labelling, safety instructions and attachments are provided in accordance with Regulation (EU) 2023/1542.",
+ "footByLabel": "Data provided by",
+ "footBy": "Huizhou Huiwang Electronic Technology Co., Ltd.",
+ "footLink": "Visit our official website"
+};
+var ZH = {
+ "title": "锂离子电池",
+ "model": "HW 18650",
+ "client": "惠旺",
+ "productLabel": "型号",
+ "clientLabel": "客户",
+ "brand": "惠州惠旺电子科技有限公司",
+ "imgTip": "点击图片查看大图",
+ "sections": [
+  {
+   "no": 1,
+   "title": "标签一般信息",
+   "rows": [
+    {
+     "label": "制造商名称",
+     "value": "惠州惠旺电子科技有限公司"
+    },
+    {
+     "label": "制造商贸易名称",
+     "value": "/"
+    },
+    {
+     "label": "制造商地址",
+     "value": "惠州仲恺高新区惠环街道松林路2号(厂房A)二楼"
+    },
+    {
+     "label": "网站地址",
+     "value": "www.hwdztech.com"
+    },
+    {
+     "label": "制造商联系人 / 联系电话 / 邮箱",
+     "value": "Shuaijunsheng / 13428991281 / shuaijunsheng@163.com"
+    },
+    {
+     "label": "产品名称",
+     "value": "锂离子电池 Lithium-ion battery"
+    },
+    {
+     "label": "电池类别",
+     "value": "数码电池"
+    },
+    {
+     "label": "型号",
+     "value": "HW 18650"
+    },
+    {
+     "label": "产品批次号",
+     "value": "2026.12.05"
+    },
+    {
+     "label": "制造地点",
+     "value": "惠州仲恺高新区惠环街道松林路2号(厂房A)二楼"
+    },
+    {
+     "label": "生产日期",
+     "value": "2026.12.05"
+    },
+    {
+     "label": "重量",
+     "value": "约 87.19 g"
+    },
+    {
+     "label": "容量",
+     "value": "1500mAh"
+    },
+    {
+     "label": "额定电压",
+     "value": "7.4V"
+    },
+    {
+     "label": "额定功率 Wh",
+     "value": "11.1Wh"
+    },
+    {
+     "label": "电化学组成",
+     "value": "钴酸锂、聚偏氟乙烯、丁苯橡胶、镍、铝、石墨、羧甲基纤维素、铜、六氟磷酸锂、聚乙烯、尼龙"
+    },
+    {
+     "label": "危险物质（除汞、镉、铅以外）",
+     "value": "/"
+    },
+    {
+     "label": "关键材料（浓度高于 0.1%）",
+     "value": "/"
+    },
+    {
+     "label": "可用灭火剂",
+     "value": "水基灭火器"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "title": "标签识别",
+   "rows": [
+    {
+     "type": "image",
+     "label": "分类回收符号",
+     "src": "assets/collect-symbol.png",
+     "alt": "分类回收符号"
+    },
+    {
+     "type": "image",
+     "label": "认证",
+     "src": "assets/ce-mark.png",
+     "alt": "认证"
+    },
+    {
+     "type": "image",
+     "label": "标签",
+     "src": "assets/label.png",
+     "alt": "标签"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "title": "说明和安全信息",
+   "rows": [
+    {
+     "label": "安全信息（警告部分）",
+     "value": "—禁止短路\n—禁止投入火中或置于高温环境\n—有起火与烧伤风险。请勿打开、挤压或焚烧。\n—请遵循制造商说明。"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "title": "附件",
+   "rows": [
+    {
+     "type": "file",
+     "label": "欧盟符合性声明",
+     "desc": "报告编号：U00901260814105-2Z",
+     "href": "assets/U00901260814105-2Z.pdf",
+     "fileName": "U00901260814105-2Z 欧盟电池指令 -中英文.pdf"
+    },
+    {
+     "label": "废电池的预防和管理",
+     "value": "1、废弃处置方法：建议遵照国家和地方法规处置或再利用。\n2、废弃注意事项：废电池不能被当作普通垃圾。不能扔进火中或置于高温下。不能解体、刺穿、破碎或类似的处理。最好的办法是回收利用。"
+    },
+    {
+     "type": "image",
+     "label": "安全数据表（SDS）",
+     "src": "assets/sds.png",
+     "alt": "安全数据表（SDS）"
+    }
+   ]
+  }
+ ],
+ "footSummaryLabel": "检测摘要",
+ "footSummary": "数码电池 1500mAh（7.4V，11.1Wh）。制造商信息、技术参数、标签标识、安全说明及附件均依据欧盟法规 (EU) 2023/1542 提供。",
+ "footByLabel": "数据提供方",
+ "footBy": "惠州惠旺电子科技有限公司",
+ "footLink": "访问我们的官网"
+};
+var TR = {
+ "de": {
+  "productLabel": "Modell",
+  "clientLabel": "Kunde",
+  "imgTip": "Auf das Bild tippen, um es in voller Größe anzuzeigen",
+  "sec": [
+   "Allgemeine Kennzeichnungshinweise",
+   "Kennzeichnung",
+   "Anweisungen und Sicherheitshinweise",
+   "Anhang"
+  ],
+  "labels": [
+   "Herstellername",
+   "Handelsname des Herstellers",
+   "Postanschrift",
+   "Web-Adresse",
+   "Herstellerkontakt / Telefon / E-Mail",
+   "Produktname",
+   "Batteriekategorie",
+   "Modell",
+   "Produktnummer",
+   "Herstellungsort",
+   "Herstellungsdatum",
+   "Gewicht",
+   "Nennkapazität",
+   "Nennspannung",
+   "Nennleistung (Wh)",
+   "Elektrochemische Zusammensetzung",
+   "Gefährliche Stoffe (außer Quecksilber, Cadmium oder Blei)",
+   "Kritische Rohstoffe (Konzentration über 0,1 %)",
+   "Geeignetes Löschmittel",
+   "Symbol für getrennte Sammlung",
+   "Zertifizierungen",
+   "Etikett",
+   "Sicherheitshinweise (Warnungen)",
+   "EU-Konformitätserklärung",
+   "Vermeidung und Behandlung von Altbatterien",
+   "Sicherheitsdatenblatt (SDB)"
+  ],
+  "warn": "-Keine Kurzschlüsse verursachen\n-Nicht ins Feuer werfen oder hoher Temperatur aussetzen\n-Risiko von Brand und Verbrennungen. Nicht öffnen, zerdrücken oder verbrennen.\n-Beachten Sie die Anweisungen des Herstellers.",
+  "waste": "1. Altbatterie-Entsorgung: Recycling oder Entsorgung gemäß staatlicher, regionaler und lokaler Vorschriften.\n2. Hinweise zur Entsorgung: Altbatterien dürfen nicht als gewöhnlicher Hausmüll behandelt werden. Nicht ins Feuer werfen oder hoher Temperatur aussetzen. Nicht zerlegen, durchstechen, zerdrücken oder ähnlich behandeln. Am besten recyceln.",
+  "footSummaryLabel": "Prüfübersicht",
+  "footSummary": "Digitalbatterie 1500 mAh (7,4 V, 11,1 Wh). Hersteller, technische Daten, Kennzeichnung, Sicherheitshinweise und Anhang sind gemäß Verordnung (EU) 2023/1542 angegeben.",
+  "footByLabel": "Daten bereitgestellt von",
+  "footLink": "Besuchen Sie unsere Website"
+ },
+ "fr": {
+  "productLabel": "Modèle",
+  "clientLabel": "Client",
+  "imgTip": "Touchez l'image pour l'afficher en grand format",
+  "sec": [
+   "Informations générales de l'étiquette",
+   "Identification de l'étiquette",
+   "Instructions et consignes de sécurité",
+   "Pièce jointe"
+  ],
+  "labels": [
+   "Nom du fabricant",
+   "Nom commercial du fabricant",
+   "Adresse postale",
+   "Adresse web",
+   "Contact du fabricant / téléphone / e-mail",
+   "Nom du produit",
+   "Catégorie de batterie",
+   "Modèle",
+   "Numéro de produit",
+   "Lieu de fabrication",
+   "Date de fabrication",
+   "Poids",
+   "Capacité nominale",
+   "Tension nominale",
+   "Puissance nominale (Wh)",
+   "Composition électrochimique",
+   "Substances dangereuses (hors mercure, cadmium ou plomb)",
+   "Matières premières critiques (concentration > 0,1 %)",
+   "Agent extincteur utilisable",
+   "Symbole de collecte séparée",
+   "Certifications",
+   "Étiquette",
+   "Informations de sécurité (avertissements)",
+   "Déclaration UE de conformité",
+   "Prévention et gestion des piles usagées",
+   "Fiche de données de sécurité (FDS)"
+  ],
+  "warn": "-Ne pas court-circuiter\n-Ne pas jeter au feu ni exposer à une température élevée\n-Risque d'incendie et de brûlures. Ne pas ouvrir, écraser ou incinérer.\n-Suivre les instructions du fabricant.",
+  "waste": "1. Traitement des déchets : recycler ou éliminer conformément aux réglementations gouvernementales, régionales et locales.\n2. Consignes de traitement : les piles usagées ne doivent pas être traitées comme des déchets ménagers ordinaires. Ne pas jeter au feu ni exposer à une température élevée. Ne pas démonter, percer, écraser ni traiter de manière similaire. Le mieux est de les recycler.",
+  "footSummaryLabel": "Résumé du test",
+  "footSummary": "Batterie numérique 1500 mAh (7,4 V, 11,1 Wh). Fabricant, caractéristiques techniques, étiquetage, consignes de sécurité et pièces jointes fournis conformément au règlement (UE) 2023/1542.",
+  "footByLabel": "Données fournies par",
+  "footLink": "Visiter notre site officiel"
+ },
+ "es": {
+  "productLabel": "Modelo",
+  "clientLabel": "Cliente",
+  "imgTip": "Toque la imagen para verla en tamaño completo",
+  "sec": [
+   "Información general de la etiqueta",
+   "Identificación de la etiqueta",
+   "Instrucciones e información de seguridad",
+   "Adjunto"
+  ],
+  "labels": [
+   "Nombre del fabricante",
+   "Nombre comercial del fabricante",
+   "Dirección postal",
+   "Dirección web",
+   "Contacto del fabricante / teléfono / correo electrónico",
+   "Nombre del producto",
+   "Categoría de batería",
+   "Modelo",
+   "Número de producto",
+   "Lugar de fabricación",
+   "Fecha de fabricación",
+   "Peso",
+   "Capacidad nominal",
+   "Voltaje nominal",
+   "Potencia nominal (Wh)",
+   "Composición electroquímica",
+   "Sustancias peligrosas (distintas del mercurio, el cadmio o el plomo)",
+   "Materias primas críticas (concentración > 0,1 %)",
+   "Agente extintor disponible",
+   "Símbolo de recogida selectiva",
+   "Certificaciones",
+   "Etiqueta",
+   "Información de seguridad (advertencias)",
+   "Declaración UE de conformidad",
+   "Prevención y gestión de pilas usadas",
+   "Hoja de datos de seguridad (HDS)"
+  ],
+  "warn": "-No provocar cortocircuitos\n-No desechar en el fuego ni exponer a alta temperatura\n-Riesgo de incendio y quemaduras. No abrir, aplastar ni incinerar.\n-Siga las instrucciones del fabricante.",
+  "waste": "1. Tratamiento de residuos: reciclar o desechar de conformidad con las normativas gubernamentales, estatales y locales.\n2. Precauciones: las pilas usadas no deben tratarse como basura ordinaria. No tirarlas al fuego ni exponerlas a alta temperatura. No desmontar, perforar, aplastar ni tratar de forma similar. Lo mejor es reciclarlas.",
+  "footSummaryLabel": "Resumen de la prueba",
+  "footSummary": "Batería digital 1500 mAh (7,4 V, 11,1 Wh). Fabricante, especificaciones técnicas, etiquetado, instrucciones de seguridad y anexos proporcionados conforme al Reglamento (UE) 2023/1542.",
+  "footByLabel": "Datos proporcionados por",
+  "footLink": "Visite nuestro sitio web oficial"
+ },
+ "it": {
+  "productLabel": "Modello",
+  "clientLabel": "Cliente",
+  "imgTip": "Tocca l'immagine per vederla a grandezza intera",
+  "sec": [
+   "Informazioni generali sull'etichetta",
+   "Identificazione dell'etichetta",
+   "Istruzioni e informazioni di sicurezza",
+   "Allegato"
+  ],
+  "labels": [
+   "Nome del produttore",
+   "Nome commerciale del produttore",
+   "Indirizzo postale",
+   "Indirizzo web",
+   "Contatto del produttore / telefono / e-mail",
+   "Nome del prodotto",
+   "Categoria di batteria",
+   "Modello",
+   "Numero di prodotto",
+   "Luogo di produzione",
+   "Data di produzione",
+   "Peso",
+   "Capacità nominale",
+   "Tensione nominale",
+   "Potenza nominale (Wh)",
+   "Composizione elettrochimica",
+   "Sostanze pericolose (diverse da mercurio, cadmio o piombo)",
+   "Materie prime critiche (concentrazione > 0,1 %)",
+   "Agente estinguente utilizzabile",
+   "Simbolo di raccolta differenziata",
+   "Certificazioni",
+   "Etichetta",
+   "Informazioni di sicurezza (avvertenze)",
+   "Dichiarazione di conformità UE",
+   "Prevenzione e gestione delle batterie usate",
+   "Scheda di dati di sicurezza (SDS)"
+  ],
+  "warn": "-Non provocare cortocircuiti\n-Non disporre nel fuoco né esporre a temperatura elevata\n-Rischio di incendio e ustioni. Non aprire, schiacciare o incenerire.\n-Seguire le istruzioni del produttore.",
+  "waste": "1. Trattamento dei rifiuti: riciclare o smaltire secondo le normative governative, statali e locali.\n2. Avvertenze: le batterie usate non vanno trattate come rifiuti ordinari. Non gettare nel fuoco né esporre ad alta temperatura. Non smontare, perforare, schiacciare né trattare in modo simile. Il modo migliore è il riciclaggio.",
+  "footSummaryLabel": "Riassunto del test",
+  "footSummary": "Batteria digitale 1500 mAh (7,4 V, 11,1 Wh). Produttore, specifiche tecniche, etichettatura, istruzioni di sicurezza e allegati forniti ai sensi del Regolamento (UE) 2023/1542.",
+  "footByLabel": "Dati forniti da",
+  "footLink": "Visita il nostro sito ufficiale"
+ },
+ "nl": {
+  "productLabel": "Model",
+  "clientLabel": "Klant",
+  "imgTip": "Tik op de afbeelding om deze op volledige grootte te bekijken",
+  "sec": [
+   "Algemene informatie op het etiket",
+   "Etiketidentificatie",
+   "Instructies en veiligheidsinformatie",
+   "Bijlage"
+  ],
+  "labels": [
+   "Naam van de fabrikant",
+   "Handelsnaam van de fabrikant",
+   "Postadres",
+   "Webadres",
+   "Contact fabrikant / telefoon / e-mail",
+   "Productnaam",
+   "Batterijcategorie",
+   "Model",
+   "Productnummer",
+   "Plaats van fabricage",
+   "Productiedatum",
+   "Gewicht",
+   "Nominale capaciteit",
+   "Nominale spanning",
+   "Nominaal vermogen (Wh)",
+   "Elektrochemische samenstelling",
+   "Gevaarlijke stoffen (behalve kwik, cadmium of lood)",
+   "Kritieke grondstoffen (concentratie > 0,1 %)",
+   "Geschikt blusmiddel",
+   "Symbool voor gescheiden inzameling",
+   "Certificeringen",
+   "Etiket",
+   "Veiligheidsinformatie (waarschuwingen)",
+   "EU-conformiteitsverklaring",
+   "Preventie en beheer van afgedankte batterijen",
+   "Veiligheidsinformatieblad (VIB)"
+  ],
+  "warn": "-Kortsluiting voorkomen\n-Niet in het vuur gooien of aan hoge temperaturen blootstellen\n-Risico op brand en brandwonden. Niet openen, pletten of verbranden.\n-Volg de instructies van de fabrikant.",
+  "waste": "1. Afvalverwerking: recycleer of verwijder in overeenstemming met overheids-, staats- en lokale voorschriften.\n2. Waarschuwingen: gebruikte batterijen mogen niet als gewoon afval worden behandeld. Niet in het vuur gooien of aan hoge temperatuur blootstellen. Niet demonteren, doorboren, pletten of op vergelijkbare wijze behandelen. Recycling heeft de voorkeur.",
+  "footSummaryLabel": "Testsamenvatting",
+  "footSummary": "Digitale batterij 1500 mAh (7,4 V, 11,1 Wh). Fabrikant, technische specificaties, etikettering, veiligheidsinstructies en bijlagen verstrekt overeenkomstig Verordening (EU) 2023/1542.",
+  "footByLabel": "Gegevens verstrekt door",
+  "footLink": "Bezoek onze officiële website"
+ },
+ "pl": {
+  "productLabel": "Model",
+  "clientLabel": "Klient",
+  "imgTip": "Dotknij obrazu, aby zobaczyć go w pełnym rozmiarze",
+  "sec": [
+   "Ogólne informacje na etykiecie",
+   "Identyfikacja etykiety",
+   "Instrukcje i informacje dotyczące bezpieczeństwa",
+   "Załącznik"
+  ],
+  "labels": [
+   "Nazwa producenta",
+   "Nazwa handlowa producenta",
+   "Adres pocztowy",
+   "Adres strony internetowej",
+   "Kontakt do producenta / telefon / e-mail",
+   "Nazwa produktu",
+   "Kategoria baterii",
+   "Model",
+   "Numer produktu",
+   "Miejsce produkcji",
+   "Data produkcji",
+   "Waga",
+   "Pojemność znamionowa",
+   "Napięcie znamionowe",
+   "Moc znamionowa (Wh)",
+   "Skład elektrochemiczny",
+   "Substancje niebezpieczne (z wyłączeniem rtęci, kadmu lub ołowiu)",
+   "Kluczowe surowce (stężenie powyżej 0,1 %)",
+   "Dostępny środek gaśniczy",
+   "Symbol selektywnej zbiórki",
+   "Certyfikaty",
+   "Etykieta",
+   "Informacje dotyczące bezpieczeństwa (ostrzeżenia)",
+   "Deklaracja zgodności UE",
+   "Zapobieganie i gospodarowanie zużytymi bateriami",
+   "Karta charakterystyki (SDS)"
+  ],
+  "warn": "-Nie powodować zwarcia\n-Nie wrzucać do ognia ani nie wystawiać na wysoką temperaturę\n-Ryzyko pożaru i oparzeń. Nie otwierać, nie zgniatać ani nie spalać.\n-Postępować zgodnie z instrukcjami producenta.",
+  "waste": "1. Gospodarka odpadami: poddawać recyklingowi lub usuwać zgodnie z przepisami rządowymi, państwowymi i lokalnymi.\n2. Przestrogi: zużytych baterii nie należy traktować jak zwykłych odpadów. Nie wrzucać do ognia ani nie wystawiać na wysoką temperaturę. Nie demontować, przebijać, zgniatać ani traktować w podobny sposób. Najlepszym rozwiązaniem jest recykling.",
+  "footSummaryLabel": "Podsumowanie testu",
+  "footSummary": "Bateria cyfrowa 1500 mAh (7,4 V, 11,1 Wh). Producent, specyfikacje techniczne, oznakowanie, instrukcje bezpieczeństwa i załączniki dostarczone zgodnie z rozporządzeniem (UE) 2023/1542.",
+  "footByLabel": "Dane dostarcza",
+  "footLink": "Odwiedź naszą oficjalną stronę"
+ },
+ "pt": {
+  "productLabel": "Modelo",
+  "clientLabel": "Cliente",
+  "imgTip": "Toque na imagem para ver em tamanho real",
+  "sec": [
+   "Informações gerais da etiqueta",
+   "Identificação da etiqueta",
+   "Instruções e informações de segurança",
+   "Anexo"
+  ],
+  "labels": [
+   "Nome do fabricante",
+   "Nome comercial do fabricante",
+   "Endereço postal",
+   "Endereço web",
+   "Contato do fabricante / telefone / e-mail",
+   "Nome do produto",
+   "Categoria de bateria",
+   "Modelo",
+   "Número do produto",
+   "Local de fabricação",
+   "Data de fabricação",
+   "Peso",
+   "Capacidade nominal",
+   "Tensão nominal",
+   "Potência nominal (Wh)",
+   "Composição eletroquímica",
+   "Substâncias perigosas (exceto mercúrio, cádmio ou chumbo)",
+   "Matérias-primas críticas (concentração > 0,1 %)",
+   "Agente extintor disponível",
+   "Símbolo de coleta seletiva",
+   "Certificações",
+   "Etiqueta",
+   "Informações de segurança (avisos)",
+   "Declaração UE de conformidade",
+   "Prevenção e gestão de baterias usadas",
+   "Ficha de dados de segurança (FDS)"
+  ],
+  "warn": "-Não provoque curto-circuito\n-Não descarte no fogo nem exponha a alta temperatura\n-Risco de incêndio e queimaduras. Não abrir, esmagar ou incinerar.\n-Siga as instruções do fabricante.",
+  "waste": "1. Tratamento de resíduos: reciclar ou descartar de acordo com os regulamentos governamentais, estaduais e locais.\n2. Precauções: baterias usadas não devem ser tratadas como lixo comum. Não jogar no fogo nem expor a alta temperatura. Não desmontar, perfurar, esmagar ou tratar de forma semelhante. O ideal é reciclar.",
+  "footSummaryLabel": "Resumo do teste",
+  "footSummary": "Bateria digital 1500 mAh (7,4 V, 11,1 Wh). Fabricante, especificações técnicas, rotulagem, instruções de segurança e anexos fornecidos conforme o Regulamento (UE) 2023/1542.",
+  "footByLabel": "Dados fornecidos por",
+  "footLink": "Visite nosso site oficial"
+ },
+ "cs": {
+  "productLabel": "Model",
+  "clientLabel": "Zákazník",
+  "imgTip": "Klepnutím na obrázek jej zobrazíte v plné velikosti",
+  "sec": [
+   "Obecné informace na štítku",
+   "Identifikace štítku",
+   "Pokyny a bezpečnostní informace",
+   "Příloha"
+  ],
+  "labels": [
+   "Název výrobce",
+   "Obchodní název výrobce",
+   "Poštovní adresa",
+   "Webová adresa",
+   "Kontakt výrobce / telefon / e-mail",
+   "Název produktu",
+   "Kategorie baterie",
+   "Model",
+   "Číslo produktu",
+   "Místo výroby",
+   "Datum výroby",
+   "Hmotnost",
+   "Jmenovitá kapacita",
+   "Jmenovité napětí",
+   "Jmenovitý výkon (Wh)",
+   "Elektrochemické složení",
+   "Nebezpečné látky (kromě rtuti, kadmia nebo olova)",
+   "Kritické suroviny (koncentrace nad 0,1 %)",
+   "Použitelný hasicí prostředek",
+   "Symbol odděleného sběru",
+   "Certifikace",
+   "Štítek",
+   "Bezpečnostní informace (varování)",
+   "Prohlášení o shodě EU",
+   "Prevence a nakládání s použitými bateriemi",
+   "Bezpečnostní list (SDS)"
+  ],
+  "warn": "-Nezkratovat\n-Nevhazovat do ohně a nevystavovat vysoké teplotě\n-Riziko požáru a popálenin. Neotevírat, nelomit ani nespalovat.\n-Dodržujte pokyny výrobce.",
+  "waste": "1. Nakládání s odpadem: recyklujte nebo likvidujte v souladu s vládními, státními a místními předpisy.\n2. Upozornění: použité baterie nesmí být likvidovány jako běžný odpad. Nevhazovat do ohně ani nevystavovat vysoké teplotě. Nerozebírat, nepropichovat, nerozdrtit ani podobně neupravovat. Nejlepším řešením je recyklace.",
+  "footSummaryLabel": "Shrnutí zkoušky",
+  "footSummary": "Digitální baterie 1500 mAh (7,4 V, 11,1 Wh). Výrobce, technické specifikace, označení, bezpečnostní pokyny a přílohy jsou uvedeny v souladu s nařízením (EU) 2023/1542.",
+  "footByLabel": "Údaje poskytl",
+  "footLink": "Navštivte náš oficiální web"
+ },
+ "sk": {
+  "productLabel": "Model",
+  "clientLabel": "Zákazník",
+  "imgTip": "Klepnutím na obrázok ho zobrazíte v plnej veľkosti",
+  "sec": [
+   "Všeobecné informácie na štítku",
+   "Identifikácia štítku",
+   "Pokyny a bezpečnostné informácie",
+   "Príloha"
+  ],
+  "labels": [
+   "Názov výrobcu",
+   "Obchodný názov výrobcu",
+   "Poštová adresa",
+   "Webová adresa",
+   "Kontakt výrobcu / telefón / e-mail",
+   "Názov produktu",
+   "Kategória batérie",
+   "Model",
+   "Číslo produktu",
+   "Miesto výroby",
+   "Dátum výroby",
+   "Hmotnosť",
+   "Menovitá kapacita",
+   "Menovité napätie",
+   "Menovitý výkon (Wh)",
+   "Elektrochemické zloženie",
+   "Nebezpečné látky (okrem ortuti, kadmia alebo olova)",
+   "Kritické suroviny (koncentrácia nad 0,1 %)",
+   "Použiteľný hasiaci prostriedok",
+   "Symbol separovaného zberu",
+   "Certifikácie",
+   "Štítok",
+   "Bezpečnostné informácie (upozornenia)",
+   "Vyhlásenie o zhode EÚ",
+   "Prevencia a nakladanie s použitými batériami",
+   "Bezpečnostný list (SDS)"
+  ],
+  "warn": "-Neskratovať\n-Nevhadzovať do ohňa a nevystavovať vysokej teplote\n-Riziko požiaru a popálenín. Neotvárať, nelomiť ani nespalovať.\n-Dodržiavajte pokyny výrobcu.",
+  "waste": "1. Nakladanie s odpadom: recyklujte alebo likvidujte v súlade s vládnymi, štátnymi a miestnymi predpismi.\n2. Upozornenia: použité batérie sa nesmú likvidovať ako bežný odpad. Nevhadzovať do ohňa ani nevystavovať vysokej teplote. Nerozoberať, neprepichovať, nedrviť ani podobne neupravovať. Najlepšie je recyklovať.",
+  "footSummaryLabel": "Zhrnutie skúšky",
+  "footSummary": "Digitálna batéria 1500 mAh (7,4 V, 11,1 Wh). Výrobca, technické parametre, označenie, bezpečnostné pokyny a prílohy sú uvedené v súlade s nariadením (EÚ) 2023/1542.",
+  "footByLabel": "Údaje poskytol",
+  "footLink": "Navštívte náš oficiálny web"
+ },
+ "sl": {
+  "productLabel": "Model",
+  "clientLabel": "Kupec",
+  "imgTip": "Tapnite sliko za ogled v polni velikosti",
+  "sec": [
+   "Splošne informacije na etiketi",
+   "Identifikacija etikete",
+   "Navodila in varnostne informacije",
+   "Priloga"
+  ],
+  "labels": [
+   "Ime proizvajalca",
+   "Trgovsko ime proizvajalca",
+   "Poštni naslov",
+   "Spletni naslov",
+   "Kontakt proizvajalca / telefon / e-pošta",
+   "Ime izdelka",
+   "Kategorija baterije",
+   "Model",
+   "Številka izdelka",
+   "Kraj proizvodnje",
+   "Datum proizvodnje",
+   "Teža",
+   "Nazivna kapaciteta",
+   "Nazivna napetost",
+   "Nazivna moč (Wh)",
+   "Elektrokemična sestava",
+   "Nevarne snovi (razen živega srebra, kadmija ali svinca)",
+   "Kritične surovine (koncentracija nad 0,1 %)",
+   "Uporabno gasilno sredstvo",
+   "Simbol ločenega zbiranja",
+   "Certifikati",
+   "Etiketa",
+   "Varnostne informacije (opozorila)",
+   "Izjava EU o skladnosti",
+   "Preprečevanje in ravnanje z odpadnimi baterijami",
+   "Varnostni list (SDS)"
+  ],
+  "warn": "-Ne povzročajte kratkega stika\n-Ne zavrzite v ogenj in ne izpostavljajte visoki temperaturi\n-Nevarnost požara in opeklin. Ne odpirajte, ne drobite in sežigajte.\n-Upoštevajte navodila proizvajalca.",
+  "waste": "1. Ravnanje z odpadki: reciklirajte ali odstranite v skladu z vladnimi, državnimi in lokalnimi predpisi.\n2. Opozorila: odpadnih baterij ne obravnavajte kot običajne odpadke. Ne vrzite v ogenj in ne izpostavljajte visoki temperaturi. Ne razstavljajte, ne prebadajte, ne drobite in ne obravnavajte podobno. Najbolje je reciklirati.",
+  "footSummaryLabel": "Povzetek preizkusa",
+  "footSummary": "Digitalna baterija 1500 mAh (7,4 V, 11,1 Wh). Proizvajalec, tehnične specifikacije, označevanje, varnostna navodila in priloge so navedeni v skladu z Uredbo (EU) 2023/1542.",
+  "footByLabel": "Podatke je zagotovil",
+  "footLink": "Obiščite naše uradno spletno mesto"
+ },
+ "hu": {
+  "productLabel": "Modell",
+  "clientLabel": "Ügyfél",
+  "imgTip": "Érintse meg a képet a teljes méretű megtekintéshez",
+  "sec": [
+   "Általános címkeinformációk",
+   "Címke azonosítása",
+   "Útmutató és biztonsági információk",
+   "Melléklet"
+  ],
+  "labels": [
+   "Gyártó neve",
+   "Gyártó kereskedelmi neve",
+   "Postacím",
+   "Webcím",
+   "Gyártó elérhetősége / telefon / e-mail",
+   "Termék neve",
+   "Akkumulátor kategória",
+   "Modell",
+   "Termék száma",
+   "Gyártási hely",
+   "Gyártási dátum",
+   "Súly",
+   "Névleges kapacitás",
+   "Névleges feszültség",
+   "Névleges teljesítmény (Wh)",
+   "Elektrokémiai összetétel",
+   "Veszélyes anyagok (a higany, kadmium és ólom kivételével)",
+   "Kritikus alapanyagok (0,1 % feletti koncentráció)",
+   "Használható tűzoltó készülék",
+   "Külön gyűjtési szimbólum",
+   "Tanúsítványok",
+   "Címke",
+   "Biztonsági információk (figyelmeztetések)",
+   "EU megfelelőségi nyilatkozat",
+   "Használt akkumulátorok megelőzése és kezelése",
+   "Biztonsági adatlap (SDS)"
+  ],
+  "warn": "-Tilos rövidre zárni\n-Tűzbe dobni vagy magas hőmérsékletnek kitenni tilos\n-Tűz- és égési sérülés veszélye. Ne nyissa fel, ne törje össze és ne égesse el.\n-Kövesse a gyártó utasításait.",
+  "waste": "1. Hulladékkezelés: az állami, regionális és helyi szabályozásnak megfelelően újrahasznosítandó vagy ártalmatlanítandó.\n2. Figyelmeztetések: a használt akkumulátor nem kezelhető szokásos háztartási hulladékként. Tűzbe dobni vagy magas hőmérsékletnek kitenni tilos. Ne szerelje szét, ne szúrja át, ne törje össze, és ne kezelje hasonló módon. A legjobb megoldás az újrahasznosítás.",
+  "footSummaryLabel": "Teszt összefoglaló",
+  "footSummary": "Digitális akkumulátor 1500 mAh (7,4 V, 11,1 Wh). A gyártó, a műszaki adatok, a címkézés, a biztonsági útmutatók és a mellékletek az (EU) 2023/1542 rendeletnek megfelelően kerültek megadásra.",
+  "footByLabel": "Adatokat szolgáltatta",
+  "footLink": "Látogassa meg hivatalos weboldalunkat"
+ },
+ "ro": {
+  "productLabel": "Model",
+  "clientLabel": "Client",
+  "imgTip": "Atingeți imaginea pentru a o vedea la dimensiune completă",
+  "sec": [
+   "Informații generale de pe etichetă",
+   "Identificarea etichetei",
+   "Instrucțiuni și informații de siguranță",
+   "Anexă"
+  ],
+  "labels": [
+   "Numele producătorului",
+   "Denumirea comercială a producătorului",
+   "Adresa poștală",
+   "Adresă web",
+   "Contact producător / telefon / e-mail",
+   "Numele produsului",
+   "Categoria bateriei",
+   "Model",
+   "Numărul produsului",
+   "Locul fabricării",
+   "Data fabricației",
+   "Greutate",
+   "Capacitate nominală",
+   "Tensiune nominală",
+   "Putere nominală (Wh)",
+   "Compoziție electrochimică",
+   "Substanțe periculoase (altele decât mercurul, cadmiul sau plumbul)",
+   "Materii prime critice (concentrație peste 0,1 %)",
+   "Agent de stingere utilizabil",
+   "Simbol de colectare separată",
+   "Certificări",
+   "Etichetă",
+   "Informații de siguranță (avertismente)",
+   "Declarație UE de conformitate",
+   "Prevenirea și gestionarea bateriilor uzate",
+   "Fișă cu date de securitate (SDS)"
+  ],
+  "warn": "-Nu scurtcircuitați\n-Nu aruncați în foc și nu expuneți la temperatură ridicată\n-Risc de incendiu și arsuri. Nu deschideți, nu zdrobiți și nu incinerați.\n-Respectați instrucțiunile producătorului.",
+  "waste": "1. Tratarea deșeurilor: reciclați sau eliminați conform reglementărilor guvernamentale, statale și locale.\n2. Avertismente: bateriile uzate nu trebuie tratate ca deșeuri obișnuite. Nu aruncați în foc și nu expuneți la temperatură ridicată. Nu demontați, perforați, zdrobiți și nici nu tratați similar. Cea mai bună soluție este reciclarea.",
+  "footSummaryLabel": "Rezumatul testului",
+  "footSummary": "Baterie digitală 1500 mAh (7,4 V, 11,1 Wh). Producătorul, specificațiile tehnice, etichetarea, instrucțiunile de siguranță și anexele sunt furnizate în conformitate cu Regulamentul (UE) 2023/1542.",
+  "footByLabel": "Date furnizate de",
+  "footLink": "Vizitați site-ul nostru oficial"
+ },
+ "bg": {
+  "productLabel": "Модел",
+  "clientLabel": "Клиент",
+  "imgTip": "Докоснете изображението, за да го видите в пълен размер",
+  "sec": [
+   "Обща информация за етикета",
+   "Идентификация на етикета",
+   "Инструкции и информация за безопасност",
+   "Приложение"
+  ],
+  "labels": [
+   "Име на производителя",
+   "Търговско име на производителя",
+   "Пощенски адрес",
+   "Уеб адрес",
+   "Контакт с производителя / телефон / имейл",
+   "Име на продукта",
+   "Категория батерия",
+   "Модел",
+   "Номер на продукта",
+   "Място на производство",
+   "Дата на производство",
+   "Тегло",
+   "Номинален капацитет",
+   "Номинално напрежение",
+   "Номинална мощност (Wh)",
+   "Електрохимичен състав",
+   "Опасни вещества (освен живак, кадмий или олово)",
+   "Критични суровини (концентрация над 0,1 %)",
+   "Използваем пожарогасител",
+   "Символ за разделно събиране",
+   "Сертификации",
+   "Етикет",
+   "Информация за безопасност (предупреждения)",
+   "ЕС декларация за съответствие",
+   "Предотвратяване и управление на отпадъчни батерии",
+   "Информационен лист за безопасност (SDS)"
+  ],
+  "warn": "-Не допускайте късо съединение\n-Не изхвърляйте в огън и не излагайте на висока температура\n-Риск от пожар и изгаряния. Не отваряйте, не смачквайте и не изгаряйте.\n-Следвайте инструкциите на производителя.",
+  "waste": "1. Третиране на отпадъците: рециклирайте или изхвърляйте съгласно държавните и местните разпоредби.\n2. Предупреждения: отпадъчните батерии не трябва да се третират като обикновен боклук. Не ги хвърляйте в огън и не ги излагайте на висока температура. Не разглобявайте, пробивайте, смачквайте и не третирайте по подобен начин. Най-добрият вариант е рециклирането.",
+  "footSummaryLabel": "Обобщение от теста",
+  "footSummary": "Цифрова батерия 1500 mAh (7,4 V, 11,1 Wh). Производител, технически спецификации, етикетиране, инструкции за безопасност и приложения са предоставени съгласно Регламент (ЕС) 2023/1542.",
+  "footByLabel": "Данните са предоставени от",
+  "footLink": "Посетете нашия официален уебсайт"
+ },
+ "hr": {
+  "productLabel": "Model",
+  "clientLabel": "Klijent",
+  "imgTip": "Dodirnite sliku za prikaz u punoj veličini",
+  "sec": [
+   "Opće informacije na etiketi",
+   "Identifikacija etikete",
+   "Upute i sigurnosne informacije",
+   "Dodatak"
+  ],
+  "labels": [
+   "Naziv proizvođača",
+   "Trgovački naziv proizvođača",
+   "Poštanska adresa",
+   "Web adresa",
+   "Kontakt proizvođača / telefon / e-pošta",
+   "Naziv proizvoda",
+   "Kategorija baterije",
+   "Model",
+   "Broj proizvoda",
+   "Mjesto proizvodnje",
+   "Datum proizvodnje",
+   "Težina",
+   "Nazivni kapacitet",
+   "Nazivni napon",
+   "Nazivna snaga (Wh)",
+   "Elektrokemijski sastav",
+   "Opasne tvari (osim žive, kadmija ili olova)",
+   "Kritične sirovine (koncentracija iznad 0,1 %)",
+   "Primjenjivo sredstvo za gašenje",
+   "Simbol odvojenog prikupljanja",
+   "Certifikati",
+   "Etiketa",
+   "Sigurnosne informacije (upozorenja)",
+   "EU izjava o sukladnosti",
+   "Prevencija i gospodarenje otpadnim baterijama",
+   "Sigurnosno-tehnički list (SDS)"
+  ],
+  "warn": "-Nemojte kratko spajati\n-Nemojte bacati u vatru niti izlagati visokoj temperaturi\n-Opasnost od požara i opeklina. Ne otvarajte, ne drobite i ne spaljujte.\n-Pridržavajte se uputa proizvođača.",
+  "waste": "1. Zbrinjavanje otpada: reciklirajte ili zbrinite u skladu s državnim i lokalnim propisima.\n2. Upozorenja: istrošene baterije ne smiju se tretirati kao obično smeće. Ne bacajte u vatru niti izlažite visokoj temperaturi. Ne rastavljajte, ne bušite, ne drobite niti slično obrađujte. Najbolje je reciklirati.",
+  "footSummaryLabel": "Sažetak testa",
+  "footSummary": "Digitalna baterija 1500 mAh (7,4 V, 11,1 Wh). Proizvođač, tehničke specifikacije, označavanje, sigurnosne upute i dodaci dostavljeni su u skladu s Uredbom (EU) 2023/1542.",
+  "footByLabel": "Podatke pruža",
+  "footLink": "Posjetite našu službenu web-stranicu"
+ },
+ "el": {
+  "productLabel": "Μοντέλο",
+  "clientLabel": "Πελάτης",
+  "imgTip": "Αγγίξτε την εικόνα για να δείτε πλήρες μέγεθος",
+  "sec": [
+   "Γενικές πληροφορίες ετικέτας",
+   "Αναγνώριση ετικέτας",
+   "Οδηγίες και πληροφορίες ασφαλείας",
+   "Συνημμένο"
+  ],
+  "labels": [
+   "Όνομα κατασκευαστή",
+   "Εμπορική επωνυμία κατασκευαστή",
+   "Ταχυδρομική διεύθυνση",
+   "Διεύθυνση ιστού",
+   "Επικοινωνία κατασκευαστή / τηλέφωνο / email",
+   "Όνομα προϊόντος",
+   "Κατηγορία μπαταρίας",
+   "Μοντέλο",
+   "Αριθμός προϊόντος",
+   "Τόπος κατασκευής",
+   "Ημερομηνία κατασκευής",
+   "Βάρος",
+   "Ονομαστική χωρητικότητα",
+   "Ονομαστική τάση",
+   "Ονομαστική ισχύς (Wh)",
+   "Ηλεκτροχημική σύνθεση",
+   "Επικίνδυνες ουσίες (εκτός υδραργύρου, καδμίου ή μολύβδου)",
+   "Κρίσιμες πρώτες ύλες (συγκέντρωση άνω του 0,1 %)",
+   "Κατάλληλο πυροσβεστικό μέσο",
+   "Σύμβολο χωριστής συλλογής",
+   "Πιστοποιήσεις",
+   "Ετικέτα",
+   "Πληροφορίες ασφαλείας (προειδοποιήσεις)",
+   "Δήλωση συμμόρφωσης ΕΕ",
+   "Πρόληψη και διαχείριση απορριμμάτων μπαταριών",
+   "Δελτίο δεδομένων ασφαλείας (SDS)"
+  ],
+  "warn": "-Μην προκαλείτε βραχυκύκλωμα\n-Μην απορρίπτετε στη φωτιά και μην εκθέτετε σε υψηλή θερμοκρασία\n-Κίνδυνος πυρκαγιάς και εγκαυμάτων. Μην ανοίγετε, συνθλίβετε ή αποτεφρώνετε.\n-Ακολουθήστε τις οδηγίες του κατασκευαστή.",
+  "waste": "1. Διαχείριση αποβλήτων: Ανακυκλώστε ή απορρίψτε σύμφωνα με τις κυβερνητικές, κρατικές και τοπικές διατάξεις.\n2. Προειδοποιήσεις: Οι χρησιμοποιημένες μπαταρίες δεν πρέπει να αντιμετωπίζονται ως συνηθισμένα σκουπίδια. Μην τις πετάτε στη φωτιά ούτε να τις εκθέτετε σε υψηλή θερμοκρασία. Μην τις αποσυναρμολογείτε, τρυπάτε, συνθλίβετε ή επεξεργάζεστε παρόμοια. Ο καλύτερος τρόπος είναι η ανακύκλωση.",
+  "footSummaryLabel": "Σύνοψη δοκιμής",
+  "footSummary": "Ψηφιακή μπαταρία 1500 mAh (7,4 V, 11,1 Wh). Ο κατασκευαστής, οι τεχνικές προδιαγραφές, η σήμανση, οι οδηγίες ασφαλείας και τα συνημμένα παρέχονται σύμφωνα με τον Κανονισμό (ΕΕ) 2023/1542.",
+  "footByLabel": "Στοιχεία παρέχονται από",
+  "footLink": "Επισκεφθείτε την επίσημη ιστοσελίδα μας"
+ },
+ "lt": {
+  "productLabel": "Modelis",
+  "clientLabel": "Klientas",
+  "imgTip": "Bakstelėkite paveikslėlį, kad pamatytumėte pilnu dydžiu",
+  "sec": [
+   "Bendra etiketės informacija",
+   "Etiketės identifikavimas",
+   "Instrukcijos ir saugos informacija",
+   "Priedas"
+  ],
+  "labels": [
+   "Gamintojo pavadinimas",
+   "Gamintojo prekinis pavadinimas",
+   "Pašto adresas",
+   "Interneto adresas",
+   "Gamintojo kontaktai / telefonas / el. paštas",
+   "Produkto pavadinimas",
+   "Baterijos kategorija",
+   "Modelis",
+   "Produkto numeris",
+   "Gamybos vieta",
+   "Gamybos data",
+   "Svoris",
+   "Nominali talpa",
+   "Nominali įtampa",
+   "Nominali galia (Wh)",
+   "Elektrocheminė sudėtis",
+   "Pavojingos medžiagos (išskyrus gyvsidabrį, kadmį ar šviną)",
+   "Kritinės žaliavos (koncentracija didesnė nei 0,1 %)",
+   "Naudojama gesinimo priemonė",
+   "Atskiro surinkimo simbolis",
+   "Sertifikatai",
+   "Etiketė",
+   "Saugos informacija (įspėjimai)",
+   "ES atitikties deklaracija",
+   "Eikvotų baterijų prevencija ir tvarkymas",
+   "Saugos duomenų lapas (SDS)"
+  ],
+  "warn": "-Netrumpinkite\n-Nemeskite į ugnį ir nelaikykite aukštoje temperatūroje\n-Gaisro ir nudegimų pavojus. Neatidarykite, nemulkite ir nedeginkite.\n-Vadovaukitės gamintojo instrukcijomis.",
+  "waste": "1. Atliekų tvarkymas: perdirbkite arba pašalinkite vadovaudamiesi vyriausybiniais, valstijos ir vietiniais reglamentais.\n2. Įspėjimai: naudotos baterijos neturi būti traktuojamos kaip įprastos atliekos. Nemeskite į ugnį ir nelaikykite aukštoje temperatūroje. Neardykite, nebadykite, nemulkite ir panašiai neapdorokite. Geriausias būdas — perdirbimas.",
+  "footSummaryLabel": "Bandymo santrauka",
+  "footSummary": "Skaitmeninė baterija 1500 mAh (7,4 V, 11,1 Wh). Gamintojas, techninės specifikacijos, ženklinimas, saugos instrukcijos ir priedai pateikti pagal Reglamentą (ES) 2023/1542.",
+  "footByLabel": "Duomenis pateikė",
+  "footLink": "Apsilankykite mūsų oficialioje svetainėje"
+ },
+ "lv": {
+  "productLabel": "Modelis",
+  "clientLabel": "Klients",
+  "imgTip": "Pieskarieties attēlam, lai to aplūkotu pilnā izmērā",
+  "sec": [
+   "Vispārīga informācija uz etiķetes",
+   "Etiķetes identifikācija",
+   "Instrukcijas un drošības informācija",
+   "Pielikums"
+  ],
+  "labels": [
+   "Ražotāja nosaukums",
+   "Ražotāja tirdzniecības nosaukums",
+   "Pasta adrese",
+   "Tīmekļa adrese",
+   "Ražotāja kontaktinformācija / tālrunis / e-pasts",
+   "Produkta nosaukums",
+   "Baterijas kategorija",
+   "Modelis",
+   "Produkta numurs",
+   "Ražošanas vieta",
+   "Ražošanas datums",
+   "Svars",
+   "Nominālā ietilpība",
+   "Nominālais spriegums",
+   "Nominālā jauda (Wh)",
+   "Elektroķīmiskais sastāvs",
+   "Bīstamās vielas (izņemot dzīvsudrabu, kadmiju vai svinu)",
+   "Kritiskās izejvielas (koncentrācija virs 0,1 %)",
+   "Lietojamais ugunsdzēšanas līdzeklis",
+   "Atsevišķas savākšanas simbols",
+   "Sertifikāti",
+   "Etiķete",
+   "Drošības informācija (brīdinājumi)",
+   "ES atbilstības deklarācija",
+   "Nolietotu bateriju novēršana un apsaimniekošana",
+   "Drošības datu lapa (SDS)"
+  ],
+  "warn": "-Neizveidojiet īssavienojumu\n-Nemetiet ugunī un nepakļaujiet augstai temperatūrai\n-Uguns un apdegumu risks. Neatveriet, nesaspiediet un nesadedziniet.\n-Ievērojiet ražotāja instrukcijas.",
+  "waste": "1. Atkritumu apsaimniekošana: pārstrādājiet vai utilizējiet saskaņā ar valdības, valsts un vietējiem noteikumiem.\n2. Brīdinājumi: nolietotas baterijas nedrīkst utilizēt kā parastus atkritumus. Nemetiet ugunī un nepakļaujiet augstai temperatūrai. Neizjauciet, nepārduriet, nesaspiediet un līdzīgi neapstrādājiet. Vislabākā metode ir pārstrāde.",
+  "footSummaryLabel": "Pārbaudes kopsavilkums",
+  "footSummary": "Digitālā baterija 1500 mAh (7,4 V, 11,1 Wh). Ražotājs, tehniskie parametri, marķējums, drošības instrukcijas un pielikumi sniegti saskaņā ar Regulu (ES) 2023/1542.",
+  "footByLabel": "Datus sniedza",
+  "footLink": "Apmeklējiet mūsu oficiālo vietni"
+ },
+ "et": {
+  "productLabel": "Mudel",
+  "clientLabel": "Klient",
+  "imgTip": "Puudutage pilti, et seda täies suuruses vaadata",
+  "sec": [
+   "Üldine etiketiinfo",
+   "Etiketi identifitseerimine",
+   "Juhised ja ohutusinfo",
+   "Lisatud"
+  ],
+  "labels": [
+   "Tootja nimi",
+   "Tootja kaubanimi",
+   "Postiaadress",
+   "Veebiaadress",
+   "Tootja kontakt / telefon / e-post",
+   "Toote nimi",
+   "Aku kategooria",
+   "Mudel",
+   "Toote number",
+   "Tootmise koht",
+   "Tootmise kuupäev",
+   "Kaal",
+   "Nimimaht",
+   "Nimipinge",
+   "Nimivõimsus (Wh)",
+   "Keemiline koostis",
+   "Ohtlikud ained (välja arvatud elavhõbe, kaadmium või plii)",
+   "Kriitilised toorained (kontsentratsioon üle 0,1 %)",
+   "Kasutatav kustutusvahend",
+   "Eraldi kogumise sümbol",
+   "Sertifikaadid",
+   "Etikett",
+   "Ohutusinfo (hoiatused)",
+   "ELi vastavusdeklaratsioon",
+   "Kasutatud patareide vältimine ja käitlemine",
+   "Ohutuskaart (SDS)"
+  ],
+  "warn": "-Ärge lühistage\n-Ärge visake tulle ega jätke kõrge temperatuuri kätte\n-Tule- ja põletusrisk. Ärge avage, purustage ega põletage.\n-Järgige tootja juhiseid.",
+  "waste": "1. Jäätmekäitlus: taaskasutage või kõrvaldage vastavalt riiklikele ja kohalikele eeskirjadele.\n2. Hoiatused: kasutatud patareisid ei tohi käsitleda tavalise prügina. Ärge visake tulle ega jätke kõrge temperatuuri kätte. Ärge lõhkuge, torgake, purustage ega käsitlege sarnaselt. Parim viis on ringlussevõtt.",
+  "footSummaryLabel": "Katse kokkuvõte",
+  "footSummary": "Digitaalne aku 1500 mAh (7,4 V, 11,1 Wh). Tootja, tehnilised andmed, märgistus, ohutusjuhised ja lisad on esitatud vastavalt määrusele (EL) 2023/1542.",
+  "footByLabel": "Andmed esitas",
+  "footLink": "Külastage meie ametlikku veebisaiti"
+ },
+ "ga": {
+  "productLabel": "Múnla",
+  "clientLabel": "Cliant",
+  "imgTip": "Tap ar an íomhá chun í a fheiceáil go hiomlán",
+  "sec": [
+   "Eolas ginearálta ar an lipéad",
+   "Aitheantas an lipéid",
+   "Treoracha agus faisnéis sábháilteachta",
+   "Iarscríbhinn"
+  ],
+  "labels": [
+   "Ainm an mhonaróra",
+   "Ainm trádála an mhonaróra",
+   "Seoladh poist",
+   "Seoladh gréasáin",
+   "Teagmháil an mhonaróra / teileafón / ríomhphost",
+   "Ainm an táirge",
+   "Catagóir ceallraí",
+   "Múnla",
+   "Uimhir an táirge",
+   "Áit monaraithe",
+   "Dáta monaraithe",
+   "Meáchan",
+   "Cumas rátáilte",
+   "Voltas rátáilte",
+   "Cumhacht rátáilte (Wh)",
+   "Comhdhéanamh leictriceimiceach",
+   "Substaintí contúirteacha (seachas mearcair, caidmiam nó luaidhe)",
+   "Amhábhair chriticiúla (tiúchan os cionn 0,1 %)",
+   "Gníomhaire múchta ar fáil",
+   "Siombail bailiúcháin ar leith",
+   "Deimhnithe",
+   "Lipéad",
+   "Faisnéis sábháilteachta (rabhaidh)",
+   "Dearbhú Comhréireachta an AE",
+   "Cosc agus bainistíocht ceallraí dramhaíola",
+   "Bileog Sonraí Sábháilteachta (SDS)"
+  ],
+  "warn": "-Ná gearrchiorcaigh\n-Ná cuir trí thine agus ná nocht do theocht ard é\n-Riosca dóiteáin agus dóite. Ná hoscail, ná brúigh ná loisc.\n-Lean treoracha an mhonaróra.",
+  "waste": "1. Cóireáil dramhaíola: Déan athchúrsáil nó diúscair de réir rialachán rialtais, stáit agus áitiúil.\n2. Rabhaidh: Níor cheart ceallraí úsáidte a chóireáil mar ghnáthdhramhaíl. Ná cuir trí thine é ná é a nochtadh do theocht ard. Ná díchóimeáil, ná poll, ná brúigh nó ná déan cóireáil ar an gcaoi chéanna. Is é an athchúrsáil an bealach is fearr.",
+  "footSummaryLabel": "Achoimre ar an tástáil",
+  "footSummary": "Ceallraí digiteach 1500 mAh (7,4 V, 11,1 Wh). Monaróir, sonraíochtaí teicniúla, lipéadú, treoracha sábháilteachta agus iatáin arna gcur ar fáil de réir Rialachán (AE) 2023/1542.",
+  "footByLabel": "Sonraí curtha ar fáil ag",
+  "footLink": "Tabhair cuairt ar ár suíomh gréasáin oifigiúil"
+ },
+ "mt": {
+  "productLabel": "Mudell",
+  "clientLabel": "Klijent",
+  "imgTip": "Tektek l-immaġni biex taraha fid-daqqa sħiħa",
+  "sec": [
+   "Informazzjoni ġenerali tat-tikketta",
+   "Identifikazzjoni tat-tikketta",
+   "Istruzzjonijiet u informazzjoni dwar is-sigurtà",
+   "Anness"
+  ],
+  "labels": [
+   "Isem il-manifattur",
+   "Isem kummerċjali tal-manifattur",
+   "Indirizz postali",
+   "Indirizz tal-web",
+   "Kuntatt tal-manifattur / telefon / email",
+   "Isem il-prodott",
+   "Kategorija ta' batterija",
+   "Mudell",
+   "Numru tal-prodott",
+   "Post tal-manifattura",
+   "Data tal-manifattura",
+   "Piż",
+   "Kapaċità ratata",
+   "Vultaġġ ratat",
+   "Qawwa ratata (Wh)",
+   "Kompożizzjoni elettrokimika",
+   "Sustanzi perikolużi (minbarra merkuri, kadmju jew ċomb)",
+   "Materja prima kritika (konċentrazzjoni 'l fuq minn 0,1 %)",
+   "Aġent tat-tifi disponibbli",
+   "Simbolu ta' ġbir separat",
+   "Ċertifikazzjonijiet",
+   "Tikketta",
+   "Informazzjoni dwar is-sigurtà (twissijiet)",
+   "Dikjarazzjoni ta' Konformità tal-UE",
+   "Prevenzjoni u ġestjoni ta' batteriji tal-iskart",
+   "Folja tad-Data ta' Sigurtà (SDS)"
+  ],
+  "warn": "-Tissiskortaċċjax\n-Tarmihx fin-nar u tesponix għal temperatura għolja\n-Riskju ta' nar u ħruq. Tiftaħx, tgħaffiġx jew tikkremax.\n-Segwi l-istruzzjonijiet tal-manifattur.",
+  "waste": "1. Trattament tal-iskart: Irriċikla jew armi skont ir-regolamenti tal-gvern, tal-istat u lokali.\n2. Twissijiet: Batteriji użati m'għandhomx jiġu ttrattati bħala skart ordinarju. Tarmihomx fin-nar u tesponihomx għal temperatura għolja. Tiżżarmax, tippenetrax, tgħaffiġx u ttrattahomx bl-istess mod. L-aħjar mod huwa r-riċiklaġġ.",
+  "footSummaryLabel": "Sommarju tat-test",
+  "footSummary": "Batterija diġitali 1500 mAh (7,4 V, 11,1 Wh). Manifattur, speċifikazzjonijiet tekniċi, tikkettar, struzzjonijiet dwar is-sigurtà u annessi pprovduti skont ir-Regolament (UE) 2023/1542.",
+  "footByLabel": "Dejta pprovduta minn",
+  "footLink": "Żur is-sit uffiċjali tagħna"
+ },
+ "da": {
+  "productLabel": "Model",
+  "clientLabel": "Kunde",
+  "imgTip": "Tryk på billedet for at se det i fuld størrelse",
+  "sec": [
+   "Generelle mærkningsoplysninger",
+   "Mærkningsidentifikation",
+   "Anvisninger og sikkerhedsoplysninger",
+   "Bilag"
+  ],
+  "labels": [
+   "Producentens navn",
+   "Producentens handelsnavn",
+   "Postadresse",
+   "Webadresse",
+   "Producentens kontakt / telefon / e-mail",
+   "Produktnavn",
+   "Batterikategori",
+   "Model",
+   "Produktnummer",
+   "Produktionssted",
+   "Produktionsdato",
+   "Vægt",
+   "Nominel kapacitet",
+   "Nominel spænding",
+   "Nominel effekt (Wh)",
+   "Elektrokemisk sammensætning",
+   "Farestoffer (bortset fra kviksølv, cadmium eller bly)",
+   "Kritiske råvarer (koncentration over 0,1 %)",
+   "Egnet slukningsmiddel",
+   "Symbol for særskilt indsamling",
+   "Certificeringer",
+   "Mærkat",
+   "Sikkerhedsoplysninger (advarsler)",
+   "EU-overensstemmelseserklæring",
+   "Forebyggelse og håndtering af udtjente batterier",
+   "Sikkerhedsdatablad (SDS)"
+  ],
+  "warn": "-Kortslut ikke\n-Må ikke kasseres i ild eller udsættes for høj temperatur\n-Risiko for brand og forbrændinger. Må ikke åbnes, knuses eller forbrændes.\n-Følg producentens anvisninger.",
+  "waste": "1. Affaldshåndtering: Genanvend eller bortskaf i overensstemmelse med statslige og lokale regler.\n2. Advarsler: Udtjente batterier må ikke behandles som almindeligt affald. Må ikke kastes i ild eller udsættes for høj temperatur. Må ikke demonteres, gennembores, knuses eller behandles på lignende måde. Bedste løsning er genanvendelse.",
+  "footSummaryLabel": "Testsammendrag",
+  "footSummary": "Digitalt batteri 1500 mAh (7,4 V, 11,1 Wh). Producent, tekniske specifikationer, mærkning, sikkerhedsanvisninger og bilag er angivet i overensstemmelse med forordning (EU) 2023/1542.",
+  "footByLabel": "Data leveret af",
+  "footLink": "Besøg vores officielle hjemmeside"
+ },
+ "sv": {
+  "productLabel": "Modell",
+  "clientLabel": "Kund",
+  "imgTip": "Tryck på bilden för att visa den i full storlek",
+  "sec": [
+   "Allmän märkinformation",
+   "Märkningens identifiering",
+   "Instruktioner och säkerhetsinformation",
+   "Bilaga"
+  ],
+  "labels": [
+   "Tillverkarens namn",
+   "Tillverkarens handelsnamn",
+   "Postadress",
+   "Webbadress",
+   "Tillverkarens kontakt / telefon / e-post",
+   "Produktnamn",
+   "Batterikategori",
+   "Modell",
+   "Produktnummer",
+   "Tillverkningsplats",
+   "Tillverkningsdatum",
+   "Vikt",
+   "Märk kapacitet",
+   "Märkspänning",
+   "Märk effekt (Wh)",
+   "Elektrokemisk sammansättning",
+   "Farliga ämnen (förutom kvicksilver, kadmium eller bly)",
+   "Kritiska råvaror (koncentration över 0,1 %)",
+   "Lämpligt släckmedel",
+   "Symbol för separat insamling",
+   "Certifieringar",
+   "Etikett",
+   "Säkerhetsinformation (varningar)",
+   "EU-försäkran om överensstämmelse",
+   "Förebyggande och hantering av uttjänta batterier",
+   "Säkerhetsdatablad (SDS)"
+  ],
+  "warn": "-Kortslut inte\n-Släng inte i eld och utsätt inte för hög temperatur\n-Risk för brand och brännskador. Öppna, krossa eller förbränn inte.\n-Följ tillverkarens instruktioner.",
+  "waste": "1. Avfallshantering: Återvinn eller bortskaffa i enlighet med statliga och lokala bestämmelser.\n2. Varningar: Uttjänta batterier får inte behandlas som vanligt avfall. Släng inte i eld och utsätt inte för hög temperatur. Demontera, borra, krossa eller behandla inte på liknande sätt. Bäst är återvinning.",
+  "footSummaryLabel": "Testsammanfattning",
+  "footSummary": "Digitalt batteri 1500 mAh (7,4 V, 11,1 Wh). Tillverkare, tekniska specifikationer, märkning, säkerhetsanvisningar och bilagor tillhandahålls enligt förordning (EU) 2023/1542.",
+  "footByLabel": "Data tillhandahålls av",
+  "footLink": "Besök vår officiella webbplats"
+ },
+ "fi": {
+  "productLabel": "Malli",
+  "clientLabel": "Asiakas",
+  "imgTip": "Napauta kuvaa nähdäksesi sen täysikokoisena",
+  "sec": [
+   "Yleiset etikettitiedot",
+   "Etiketin tunnistus",
+   "Ohjeet ja turvallisuustiedot",
+   "Liite"
+  ],
+  "labels": [
+   "Valmistajan nimi",
+   "Valmistajan kauppanimi",
+   "Postiosoite",
+   "Verkkosivuosoite",
+   "Valmistajan yhteystiedot / puhelin / sähköposti",
+   "Tuotteen nimi",
+   "Akkuluokka",
+   "Malli",
+   "Tuotenumero",
+   "Valmistuspaikka",
+   "Valmistuspäivämäärä",
+   "Paino",
+   "Nimelliskapasiteetti",
+   "Nimellisjännite",
+   "Nimellisteho (Wh)",
+   "Sähkökemiallinen koostumus",
+   "Vaaralliset aineet (elohopeaa, kadmiumia tai lyijyä lukuun ottamatta)",
+   "Kriittiset raaka-aineet (pitoisuus yli 0,1 %)",
+   "Käytettävä sammutusaine",
+   "Erilliskeräyksen symboli",
+   "Sertifioinnit",
+   "Etiketti",
+   "Turvallisuustiedot (varoitukset)",
+   "EU-vaatimustenmukaisuusvakuutus",
+   "Käytettyjen akkujen ennaltaehkäisy ja käsittely",
+   "Käyttöturvallisuustiedote (SDS)"
+  ],
+  "warn": "-Älä oikosulje\n-Älä hävitä tulessa äläkä altista korkealle lämpötilalle\n-Tulipalo- ja palovammojen vaara. Älä avaa, murskaa tai polta.\n-Noudata valmistajan ohjeita.",
+  "waste": "1. Jätehuolto: Kierrätä tai hävitä hallituksen, valtion ja paikallisten määräysten mukaisesti.\n2. Varoitukset: Käytettyjä akkuja ei saa käsitellä tavallisena jätteenä. Älä heitä tulen kanssa äläkä altista korkealle lämpötilalle. Älä pura, puhko, murskaa tai käsittele vastaavalla tavalla. Paras tapa on kierrätys.",
+  "footSummaryLabel": "Testin yhteenveto",
+  "footSummary": "Digitaalinen akku 1500 mAh (7,4 V, 11,1 Wh). Valmistaja, tekniset tiedot, merkinnät, turvallisuusohjeet ja liitteet toimitetaan asetuksen (EU) 2023/1542 mukaisesti.",
+  "footByLabel": "Tiedot toimittaa",
+  "footLink": "Vieraile virallisella verkkosivustollamme"
+ }
+};
+var LANG_ORDER = [
+ [
+  "en",
+  "English"
+ ],
+ [
+  "zh",
+  "中文"
+ ],
+ [
+  "bg",
+  "Български"
+ ],
+ [
+  "hr",
+  "Hrvatski"
+ ],
+ [
+  "cs",
+  "Čeština"
+ ],
+ [
+  "da",
+  "Dansk"
+ ],
+ [
+  "nl",
+  "Nederlands"
+ ],
+ [
+  "et",
+  "Eesti"
+ ],
+ [
+  "fi",
+  "Suomi"
+ ],
+ [
+  "fr",
+  "Français"
+ ],
+ [
+  "de",
+  "Deutsch"
+ ],
+ [
+  "el",
+  "Ελληνικά"
+ ],
+ [
+  "hu",
+  "Magyar"
+ ],
+ [
+  "ga",
+  "Gaeilge"
+ ],
+ [
+  "it",
+  "Italiano"
+ ],
+ [
+  "lv",
+  "Latviešu"
+ ],
+ [
+  "lt",
+  "Lietuvių"
+ ],
+ [
+  "mt",
+  "Malti"
+ ],
+ [
+  "pl",
+  "Polski"
+ ],
+ [
+  "pt",
+  "Português"
+ ],
+ [
+  "ro",
+  "Română"
+ ],
+ [
+  "sk",
+  "Slovenčina"
+ ],
+ [
+  "sl",
+  "Slovenščina"
+ ],
+ [
+  "es",
+  "Español"
+ ],
+ [
+  "sv",
+  "Svenska"
+ ]
+];
+
+
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+function buildLang(code) {
+    if (code === 'zh') return clone(ZH);
+    if (code === 'en') return clone(BASE);
+    var t = TR[code];
+    var o = clone(BASE);
+    o.productLabel = t.productLabel;
+    o.clientLabel = t.clientLabel;
+    o.imgTip = t.imgTip;
+    o.footSummaryLabel = t.footSummaryLabel;
+    o.footSummary = t.footSummary;
+    o.footByLabel = t.footByLabel;
+    o.footLink = t.footLink;
+    t.sec.forEach(function (s, i) { o.sections[i].title = s; });
+    var ri = 0;
+    o.sections.forEach(function (sec) {
+        sec.rows.forEach(function (row) { row.label = t.labels[ri++]; });
+    });
+    o.sections[2].rows[0].value = t.warn;
+    o.sections[3].rows[1].value = t.waste;
+    return o;
+}
+
+var DATA = {};
+LANG_ORDER.forEach(function (pair) { DATA[pair[0]] = buildLang(pair[0]); });
+
+var LANG = (function () {
+    var p = new URLSearchParams(window.location.search).get('lang');
+    if (p && DATA[p]) return p;
+    var ls = null;
+    try { ls = window.localStorage.getItem('batteryPdfLang'); } catch (e) {}
+    return (ls && DATA[ls]) ? ls : 'en';
+})();
+
+function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function cellHtml(row, L) {
+    if (row.type === 'image') {
+        return '<div>' +
+            '<img src="' + row.src + '" alt="' + esc(row.alt) + '" class="spec-img" onclick="openLightbox(this.src)">' +
+            '<div class="img-tip">' + ICON_ZOOM + '<span style="margin-left:4px">' + esc(L.imgTip) + '</span></div>' +
+            '</div>';
+    }
+    if (row.type === 'file') {
+        return '<div class="file-cell">' +
+            '<div class="file-desc">' + esc(row.desc) + '</div>' +
+            '<a class="file-link" href="' + row.href + '" target="_blank" rel="noopener" title="' + esc(row.fileName) + '">' +
+            '<span class="file-thumb">' + ICON_FILE + '</span>' +
+            '<span class="file-name">' + esc(row.fileName) + '</span>' +
+            '</a></div>';
+    }
+    return '<span class="val-text">' + esc(row.value) + '</span>';
+}
+
+function render() {
+    var L = DATA[LANG];
+    var rows = '';
+    rows += '<tr class="doc-head"><td colspan="2">' +
+            '<div>' + esc(L.title) + '</div>' +
+            '<div class="model"><span>' + esc(L.productLabel) + '</span>: <span>' + esc(L.model) + '</span>' +
+            '<span>&nbsp;|&nbsp;<span>' + esc(L.clientLabel) + '</span>: <span>' + esc(L.client) + '</span></span>' +
+            '</div></td></tr>';
+
+    L.sections.forEach(function (sec) {
+        rows += '<tr class="sec-row"><td colspan="2">' +
+                '<span class="sec-no">' + sec.no + '.</span><span>' + esc(sec.title) + '</span></td></tr>';
+        sec.rows.forEach(function (row, i) {
+            var no = sec.no + '.' + (i + 1);
+            rows += '<tr class="param-row">' +
+                    '<th class="spec-label" scope="row"><span class="item-no">' + no + '</span><span>' + esc(row.label) + '</span></th>' +
+                    '<td class="spec-value">' + cellHtml(row, L) + '</td></tr>';
+        });
+    });
+
+    var langOptions = LANG_ORDER.map(function (o) {
+        return '<option value="' + o[0] + '"' + (o[0] === LANG ? ' selected' : '') + '>' + o[1] + '</option>';
+    }).join('');
+
+    document.getElementById('app').innerHTML =
+        '<div class="doc-brand">' +
+            '<div class="brand-wrap">' +
+                '<img src="assets/logo.png" alt="logo" class="doc-logo" onerror="this.remove()">' +
+                '<span class="name">' + esc(L.brand) + '</span></div>' +
+            '<div class="lang-wrap">' +
+                '<span class="lang-globe">' + ICON_GLOBE + '</span>' +
+                '<select id="langSelect" class="lang-select" onchange="switchLang(this.value)" aria-label="Language" title="Language">' + langOptions + '</select>' +
+            '</div></div>' +
+        '<table class="spec"><tbody>' + rows + '</tbody></table>' +
+        '<div class="doc-foot">' +
+            '<div><span>' + esc(L.footSummaryLabel) + '</span>: <span>' + esc(L.footSummary) + '</span></div>' +
+            '<div class="mt-1"><span>' + esc(L.footByLabel) + '</span> <span>' + esc(L.footBy) + '</span></div>' +
+            '<div><a href="http://www.hwdztech.com" target="_blank" rel="noopener" style="text-decoration:none">' + esc(L.footLink) + '</a></div>' +
+        '</div>';
+
+    document.documentElement.lang = LANG;
+    var suffix = (LANG === 'zh') ? '测试参数记录' : 'Test Parameter Record';
+    document.title = L.title + ' - ' + suffix;
+}
+
+function switchLang(code) {
+    LANG = DATA[code] ? code : 'en';
+    try { window.localStorage.setItem('batteryPdfLang', LANG); } catch (e) {}
+    render();
+    try {
+        var p = new URLSearchParams(window.location.search);
+        p.set('lang', LANG);
+        history.replaceState(null, '', window.location.pathname + '?' + p.toString());
+    } catch (e) {}
+}
+
+function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('imgLightbox').style.display = 'flex';
+}
+
+render();
+</script>
+</body>
+</html>
